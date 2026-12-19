@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concates: ecommerce CRO and UX studio</title>
+<meta name="description" content="Concates helps online stores convert more of their visitors. Conversion audits, A/B testing, UX research and design for ecommerce, plus a few products of our own.">
+<meta property="og:title" content="Concates: ecommerce CRO and UX studio">
+<meta property="og:description" content="We find what stops shoppers from buying, fix it, and prove the fix with real tests.">
+<meta property="og:image" content="https://concates.com/assets/icon-512.png">
+<meta property="og:url" content="https://concates.com/">
+<meta name="theme-color" content="#101014">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+@font-face{font-family:Hanken;src:url(assets/font.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#f7f6f2;--surface:#fff;--surface-2:#efeee8;--ink:#101014;--soft:#575864;--faint:#8f909b;--line:#e4e2da;
+  --accent:#4b3cff;--accent-ink:#fff;--accent-soft:#ebe9ff;--hot:#ff5b3a;--hot-soft:#ffe9e3;--ok:#14a46c;
+  --shadow:0 1px 2px rgb(16 16 20/.05),0 12px 32px -14px rgb(16 16 20/.18);
+  --shadow-lg:0 2px 8px rgb(16 16 20/.06),0 40px 80px -32px rgb(30 20 110/.35);
+  color-scheme:light dark
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c0c10;--surface:#15151b;--surface-2:#1c1c24;--ink:#f1f1f5;--soft:#a9aab8;--faint:#6f7080;--line:#26262f;
+  --accent:#8a7dff;--accent-ink:#0c0c10;--accent-soft:#211d45;--hot:#ff7a5c;--hot-soft:#3a1d16;--ok:#3ccf93;
+  --shadow:0 1px 2px rgb(0 0 0/.3),0 12px 32px -14px rgb(0 0 0/.7);
+  --shadow-lg:0 2px 8px rgb(0 0 0/.3),0 40px 80px -32px rgb(0 0 0/.9)
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 17px/1.6 Hanken,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.05;font-weight:780}
+p{margin:0}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font:650 16px/1 Hanken,system-ui,sans-serif;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--ink);color:var(--bg);box-shadow:var(--shadow)}
+.btn.primary:hover{box-shadow:var(--shadow-lg)}
+.btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:18px;height:18px}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:650;letter-spacing:.02em;color:var(--soft);padding:7px 14px 7px 10px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+section{padding:110px 0}
+.sh{max-width:720px;margin-bottom:56px}
+.sh h2{font-size:clamp(34px,4.6vw,54px);margin-top:14px}
+.sh p{margin-top:18px;font-size:19px;color:var(--soft);max-width:600px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.nav .wrap{display:flex;align-items:center;gap:30px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.04em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;color:var(--soft);font-weight:550;font-size:15px}.links a:hover{color:var(--ink)}
+.nav .btn{margin-left:auto;padding:10px 18px;font-size:14.5px}
+
+/* Hero */
+.hero{position:relative;padding:84px 0 60px;isolation:isolate}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero .wrap>*,.pdp>*,.info{min-width:0}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.glow{position:absolute;inset:-140px 0 auto;height:760px;z-index:-1;pointer-events:none;filter:blur(24px);
+  background:radial-gradient(38% 46% at 78% 34%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%),
+             radial-gradient(30% 38% at 92% 70%,color-mix(in srgb,var(--hot) 16%,transparent),transparent 70%)}
+.hero h1{font-size:clamp(46px,6.6vw,84px);margin:22px 0 0;letter-spacing:-.05em;line-height:.98}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),color-mix(in srgb,var(--accent) 45%,var(--hot)) 60%,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:24px;font-size:20px;color:var(--soft);max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.trust{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:34px;color:var(--soft);font-size:14.5px;font-weight:550}
+.trust span{display:flex;align-items:center;gap:7px}.trust .i{width:18px;height:18px;color:var(--ok)}
+
+/* Hero visual: example audit of a product page */
+.stage,.frame{position:relative}
+.browser{background:var(--surface);border-radius:20px;box-shadow:var(--shadow-lg),inset 0 0 0 1px var(--line);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:10px;flex:1;height:24px;border-radius:7px;background:var(--surface-2);font-size:12px;color:var(--faint);display:flex;align-items:center;padding:0 10px}
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px}
+.photo{aspect-ratio:4/5;border-radius:14px;background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--accent) 22%,var(--surface-2)),var(--surface-2));display:grid;place-items:center}
+.photo svg{width:72%;color:var(--accent)}
+.info{display:flex;flex-direction:column;gap:11px;padding-top:4px}
+.ln{height:10px;border-radius:6px;background:var(--surface-2)}
+.ttl{font-weight:760;font-size:18px;letter-spacing:-.02em;line-height:1.15}
+.stars{color:var(--faint);font-size:12.5px}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}.sizes i{font-style:normal;font-size:12px;font-weight:650;width:34px;height:30px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)}
+.sizes i.on{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.add{margin-top:4px;height:42px;border-radius:11px;background:var(--surface-2);color:var(--faint);font-weight:700;font-size:14px;display:grid;place-items:center}
+.fold{margin-top:auto;font-size:11.5px;color:var(--faint);border-top:1px dashed var(--line);padding-top:8px}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--hot);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 0 0 6px color-mix(in srgb,var(--hot) 22%,transparent),0 6px 16px -4px color-mix(in srgb,var(--hot) 70%,transparent);transition:transform .2s;font-family:inherit}
+.pin:hover,.pin.on{transform:scale(1.15)}
+.pin::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--hot);opacity:0;animation:ping 2.4s infinite}
+.pin[data-n="2"]::after{animation-delay:.8s}.pin[data-n="3"]::after{animation-delay:1.6s}
+@keyframes ping{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+.notes{position:absolute;right:-28px;bottom:-120px;width:min(300px,80%);background:var(--surface);border-radius:16px;box-shadow:var(--shadow-lg),inset 0 0 0 1px var(--line);padding:16px 16px 10px}
+.notes h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:700;display:flex;justify-content:space-between}
+.notes ol{list-style:none;margin:10px 0 0;padding:0}
+.notes li{display:flex;gap:10px;align-items:flex-start;padding:9px 8px;margin:0 -8px;border-radius:10px;font-size:14px;line-height:1.35;transition:background .2s}
+.notes li.on{background:var(--hot-soft)}
+.notes li b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--hot);color:#fff;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.notes li small{display:block;color:var(--faint);font-size:12.5px;margin-top:2px}
+
+/* Leaks */
+.leaks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.leak{background:var(--surface);padding:30px 28px;transition:background .2s}
+.leak:hover{background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+.leak .i{width:26px;height:26px;color:var(--accent)}
+.leak h3{font-size:20px;margin:18px 0 8px;letter-spacing:-.02em}
+.leak p{color:var(--soft);font-size:15.5px}
+
+/* Services */
+#services{background:var(--ink);color:var(--bg)}
+#services .kicker{color:color-mix(in srgb,var(--accent) 55%,var(--bg))}
+#services .sh p{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.svcs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.svc{border-radius:22px;padding:34px;background:color-mix(in srgb,var(--bg) 5%,var(--ink));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bg) 12%,var(--ink));display:flex;flex-direction:column;gap:14px;transition:box-shadow .2s,transform .2s}
+.svc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 60%,var(--ink))}
+.svc .tag{align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--accent) 22%,var(--ink));color:color-mix(in srgb,var(--accent) 40%,var(--bg))}
+.svc .tag.ux{background:color-mix(in srgb,var(--hot) 20%,var(--ink));color:color-mix(in srgb,var(--hot) 45%,var(--bg))}
+.svc h3{font-size:28px}
+.svc p{color:color-mix(in srgb,var(--bg) 68%,var(--ink));font-size:16.5px}
+.svc ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:9px;font-size:15.5px}
+.svc li{display:flex;gap:10px;align-items:center}
+.svc li .i{width:18px;height:18px;color:var(--ok)}
+
+/* Approach */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{position:relative;padding:28px 24px 26px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-weight:800;font-size:15px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 11px}
+.step h3{font-size:21px;margin:22px 0 8px;letter-spacing:-.02em}
+.step p{color:var(--soft);font-size:15.5px}
+
+/* Products */
+#products{background:var(--surface-2)}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.prod:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg),inset 0 0 0 1px var(--line)}
+.prod img,.prod .ph{width:56px;height:56px;border-radius:15px}
+.prod .ph{display:grid;place-items:center;background:linear-gradient(135deg,var(--ink),color-mix(in srgb,var(--ink) 70%,var(--accent)));color:var(--bg);font-weight:800;font-size:22px;letter-spacing:-.04em}
+.prod h3{font-size:24px}
+.prod p{color:var(--soft);font-size:15.5px;flex:1}
+.prod .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:650;color:var(--faint)}
+.prod .go{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.prod .go .i{width:17px;height:17px;transition:transform .2s}.prod:hover .go .i{transform:translateX(3px)}
+
+/* Contact */
+.contact{text-align:center;padding:130px 0}
+.card{position:relative;overflow:hidden;border-radius:32px;padding:80px 30px;background:var(--ink);color:var(--bg);isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 70% at 20% 0%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 70%),radial-gradient(35% 60% at 85% 100%,color-mix(in srgb,var(--hot) 35%,transparent),transparent 70%)}
+.card h2{font-size:clamp(38px,5.6vw,68px);max-width:800px;margin:0 auto}
+.card p{margin:20px auto 0;max-width:540px;font-size:19px;color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.card .btn{margin-top:34px;background:var(--bg);color:var(--ink);font-size:17px;padding:16px 26px}
+.card small{display:block;margin-top:16px;font-size:14.5px;color:color-mix(in srgb,var(--bg) 55%,var(--ink))}
+
+footer{padding:34px 0 46px;border-top:1px solid var(--line);font-size:14.5px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* Reveal on scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pin::after{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:70px}
+  .notes{right:10px}
+  .leaks,.prods{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .links{display:none}
+  section{padding:80px 0}
+  .leaks,.prods,.svcs,.steps{grid-template-columns:1fr}
+  .pdp{gap:14px;padding:16px}
+  .sizes i{width:28px;height:26px}
+  .pin[data-n="1"]{left:88%!important;top:12%!important}
+  .pin[data-n="2"]{left:88%!important;top:67%!important}
+  .ttl{font-size:16px}
+  .notes{position:relative;left:auto;bottom:auto;width:auto;margin:-30px 14px 0}
+  .svc{padding:26px}
+  .card{padding:60px 22px;border-radius:24px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9.5" fill="currentColor"/><path d="M21.4 10.6a7.6 7.6 0 1 0 0 10.8" fill="none" stroke="var(--bg)" stroke-width="3.6" stroke-linecap="round"/><circle cx="23.2" cy="16" r="2.5" fill="#ff5b3a"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Concates home"><svg><use href="#mark"/></svg>concates</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#services">Services</a><a href="#approach">Approach</a><a href="#products">Products</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="#contact">Get a CRO audit</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><b></b>Ecommerce CRO &amp; UX studio</span>
+      <h1>More of your visitors, <em>checking out.</em></h1>
+      <p class="lede">Concates finds what stops shoppers from buying, fixes it, and proves each fix with a real test. Conversion optimisation and UX design for online stores.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Get a CRO audit <svg class="i"><use href="#arrow"/></svg></a>
+        <a class="btn ghost" href="#services">See what we do</a>
+      </div>
+      <div class="trust">
+        <span><svg class="i"><use href="#check"/></svg>Evidence before opinions</span>
+        <span><svg class="i"><use href="#check"/></svg>Tested, not guessed</span>
+        <span><svg class="i"><use href="#check"/></svg>Built for mobile first</span>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="Example of a product page audit">
+      <div class="frame">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>yourstore.com/products/runner</span></div>
+        <div class="pdp">
+          <div class="photo"><svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 52c0-9 4-16 10-20l14-14c3-3 8-3 10 1l6 10c3 5 9 8 15 8h22c14 0 27 7 27 17v4c0 3-2 5-5 5H13c-3 0-5-2-5-5z"/><path d="M8 52h104M40 26l8 6M33 33l8 6"/></svg></div>
+          <div class="info">
+            <div class="ln" style="width:40%"></div>
+            <div class="ttl">Trail Runner 2</div>
+            <div class="stars">★★★★☆ · 214 reviews</div>
+            <div class="sizes"><i>7</i><i>8</i><i class="on">9</i><i>10</i><i>11</i></div>
+            <div class="add">Add to bag</div>
+            <div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div>
+            <div class="fold">Price and delivery shown below the fold</div>
+          </div>
+        </div>
+      </div>
+      <button class="pin" data-n="1" style="left:72%;top:19%" aria-label="Finding 1">1</button>
+      <button class="pin" data-n="2" style="left:89%;top:50%" aria-label="Finding 2">2</button>
+      <button class="pin" data-n="3" style="left:6%;top:22%" aria-label="Finding 3">3</button>
+      </div>
+      <div class="notes">
+        <h3>Example audit <span>3 findings</span></h3>
+        <ol>
+          <li data-n="1"><b>1</b><div>Price is hidden below the fold<small>Show it next to the product name</small></div></li>
+          <li data-n="2"><b>2</b><div>No delivery date near the button<small>Add “Arrives by Friday”</small></div></li>
+          <li data-n="3"><b>3</b><div>One photo, no scale or detail<small>Add on-foot and close-up shots</small></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leaks">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="kicker">Where stores lose sales</span>
+      <h2>Most lost sales come from a handful of small leaks.</h2>
+      <p>Shoppers rarely leave for one big reason. They leave because of small doubts and friction on the pages that matter most. We know where to look.</p>
+    </div>
+    <div class="leaks rv">
+      <div class="leak"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg><h3>Product pages</h3><p>Missing photos, unclear sizing, buried prices and no answer to “will it fit?”</p></div>
+      <div class="leak"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><h3>Search &amp; filters</h3><p>Zero-result searches and filters that don’t match how people actually shop.</p></div>
+      <div class="leak"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><h3>Cart</h3><p>Surprise costs, weak reassurance and distracting upsells at the moment of commitment.</p></div>
+      <div class="leak"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><h3>Checkout</h3><p>Forced accounts, long forms, missing payment options and confusing errors.</p></div>
+      <div class="leak"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><h3>Mobile</h3><p>Most of your traffic, often the worst experience. Thumbs, small screens, slow networks.</p></div>
+      <div class="leak"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Speed &amp; trust</h3><p>Slow pages, unclear returns and missing proof that real people buy here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="kicker">Services</span>
+      <h2>Conversion optimisation and UX, under one roof.</h2>
+      <p>Start with an audit, or bring us in for an ongoing testing programme. Either way, every change is tied to evidence.</p>
+    </div>
+    <div class="svcs">
+      <article class="svc rv">
+        <span class="tag">CRO</span>
+        <h3>Conversion audit</h3>
+        <p>A page-by-page review of your store using your analytics, heatmaps and session recordings. You get a ranked list of fixes, each with the evidence behind it and the effort it takes.</p>
+        <ul><li><svg class="i"><use href="#check"/></svg>Funnel and analytics review</li><li><svg class="i"><use href="#check"/></svg>Heuristic review of key page templates</li><li><svg class="i"><use href="#check"/></svg>Prioritised roadmap of fixes</li></ul>
+      </article>
+      <article class="svc rv">
+        <span class="tag">CRO</span>
+        <h3>A/B testing</h3>
+        <p>We turn findings into clear hypotheses, design and build the variants, run them until the result is reliable, and tell you plainly what won and why.</p>
+        <ul><li><svg class="i"><use href="#check"/></svg>Test design and hypotheses</li><li><svg class="i"><use href="#check"/></svg>Variant design and build</li><li><svg class="i"><use href="#check"/></svg>Results you can act on</li></ul>
+      </article>
+      <article class="svc rv">
+        <span class="tag ux">UX</span>
+        <h3>UX research</h3>
+        <p>Watch real shoppers use your store and hear what they think. We find the moments where they hesitate, get confused or give up.</p>
+        <ul><li><svg class="i"><use href="#check"/></svg>Usability testing</li><li><svg class="i"><use href="#check"/></svg>Customer interviews and surveys</li><li><svg class="i"><use href="#check"/></svg>Journey mapping</li></ul>
+      </article>
+      <article class="svc rv">
+        <span class="tag ux">UX</span>
+        <h3>UX &amp; UI design</h3>
+        <p>Redesigns of the pages that make you money, from product pages to checkout, delivered as clean, buildable designs your developers will thank you for.</p>
+        <ul><li><svg class="i"><use href="#check"/></svg>Product, cart and checkout redesigns</li><li><svg class="i"><use href="#check"/></svg>Design systems</li><li><svg class="i"><use href="#check"/></svg>Developer-ready handoff</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="kicker">Approach</span>
+      <h2>A simple loop, repeated with discipline.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Find the leaks</h3><p>Analytics, recordings and research show where shoppers drop off and why.</p></div>
+      <div class="step rv"><h3>Prioritise</h3><p>Every idea is scored on likely impact and effort, so the biggest wins go first.</p></div>
+      <div class="step rv"><h3>Test</h3><p>Changes go live as experiments. We keep what works and learn from what doesn’t.</p></div>
+      <div class="step rv"><h3>Roll out &amp; repeat</h3><p>Winners ship to everyone. Each round of learning feeds the next.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="kicker">Products</span>
+      <h2>We build tools too.</h2>
+      <p>Small, focused products that come out of our own work. Free to use.</p>
+    </div>
+    <div class="prods">
+      <a class="prod rv" href="/refile/">
+        <img src="assets/refile.png" alt="" width="56" height="56">
+        <h3>Refile</h3>
+        <p>A visual home for your Chrome bookmarks, with real page screenshots, tags, folder icons and a duplicate finder.</p>
+        <div class="meta"><span>Chrome extension</span><span class="go">Visit <svg class="i"><use href="#arrow"/></svg></span></div>
+      </a>
+      <a class="prod rv" href="https://uxrefer.vercel.app" rel="noopener">
+        <div class="ph" aria-hidden="true">ux</div>
+        <h3>uxRefer</h3>
+        <p>A curated collection of UX patterns and live design references, for when you need to see how others solved it.</p>
+        <div class="meta"><span>Web app</span><span class="go">Visit <svg class="i"><use href="#arrow"/></svg></span></div>
+      </a>
+      <a class="prod rv" href="https://github.com/ajaysai-me/cuepace" rel="noopener">
+        <img src="assets/cuepace.png" alt="" width="56" height="56">
+        <h3>CuePace</h3>
+        <p>An open-source video teleprompter. Record yourself while your script scrolls right under the lens.</p>
+        <div class="meta"><span>iOS &amp; Android</span><span class="go">Visit <svg class="i"><use href="#arrow"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="card rv">
+      <h2>Let’s find what’s costing you sales.</h2>
+      <p>Tell us about your store and what you’d like to improve. We’ll reply with how we’d approach it.</p>
+      <a class="btn" href="mailto:hello@concates.com?subject=CRO%20audit%20enquiry">hello@concates.com <svg class="i"><use href="#arrow"/></svg></a>
+      <small>We usually reply within two working days.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:17px;color:var(--ink)"><svg style="width:24px;height:24px"><use href="#mark"/></svg>concates</a>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#products">Products</a><a href="mailto:hello@concates.com">Email</a></nav>
+    <span>© <span id="yr">2026</span> Concates</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Pins and notes in the example audit highlight each other.
+const stage = document.querySelector('.stage');
+const pick = n => stage.querySelectorAll('[data-n]').forEach(e => e.classList.toggle('on', e.dataset.n === n));
+stage.querySelectorAll('[data-n]').forEach(e => {
+  e.addEventListener('mouseenter', () => pick(e.dataset.n));
+  e.addEventListener('focus', () => pick(e.dataset.n));
+  e.addEventListener('click', () => pick(e.dataset.n));
+});
+stage.addEventListener('mouseleave', () => pick(''));
+
+// Fade sections in as they scroll into view.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(e => io.observe(e));
+</script>
+</body>
+</html>
